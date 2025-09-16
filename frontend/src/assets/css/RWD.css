@@ -1,0 +1,1101 @@
+/* 手機版選單動畫 */
+.mobile-menu-enter-active,
+.mobile-menu-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.mobile-menu-enter-from,
+.mobile-menu-leave-to {
+  opacity: 0;
+}
+
+/* RWD 樣式 */
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1140px;
+  }
+}
+
+/* 電腦版 (大於 1024px) */
+@media (min-width: 1024px) {
+  /* 保持原有樣式 */
+}
+
+/* 確保側邊欄在所有裝置上都能正常顯示 */
+.sidebar-transition {
+  transition: all 0.3s ease-in-out;
+}
+
+/* 確保內容區域在所有裝置上都能正常顯示 */
+.content-transition {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+
+/* 調整標題在手機版的樣式 */
+@media (max-width: 768px) {
+  .min-h-screen {
+    min-height: 100vh;
+  }
+
+  /* 調整輸入框在手機版的大小 */
+  input {
+    font-size: 16px;
+    /* 防止 iOS 自動縮放 */
+  }
+
+  /* 調整社群登入按鈕在手機版的大小 */
+  .grid-cols-3 button {
+    padding: 0.5rem;
+  }
+
+  /* 調整錯誤提示文字在手機版的大小 */
+  .text-xs {
+    font-size: 0.7rem;
+  }
+
+  /* 調整標題文字大小 */
+  .text-sm {
+    font-size: 0.813rem;
+    /* 13px */
+  }
+
+  /* Logo 圖示大小調整 */
+  .text-lg {
+    font-size: 1.125rem;
+    /* 18px */
+  }
+
+  /* Logo 和標題的間距調整 */
+  .space-x-1>*+* {
+    margin-left: 0.25rem;
+    /* 4px */
+  }
+
+  /* 漢堡選單圖示大小 */
+  .fa-bars {
+    font-size: 1.125rem;
+    /* 18px */
+  }
+
+  /* 漢堡選單按鈕內邊距 */
+  .p-1 {
+    padding: 0.25rem;
+    /* 4px */
+  }
+
+  .inline-flex {
+    padding: 0.5rem 1.5rem;
+    /* 稍微縮小按鈕尺寸 */
+    font-size: 0.875rem;
+    /* 縮小文字大小 */
+  }
+
+  .banner-bg {
+    background-attachment: scroll;
+  }
+
+  .p-1\.5 {
+    min-width: 32px;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ri-eye-line,
+  .ri-eye-off-line {
+    font-size: 1.1rem;
+  }
+
+  button.absolute {
+    padding: 0.5rem;
+  }
+}
+
+/* 優化表格和卡片在小螢幕上的顯示 */
+@media (max-width: 767px) {
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+  .login-btn{
+    display: none;
+   }
+}
+
+/* 平板版 (640px - 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* Navbar 相關樣式 */
+  .navbar-container {
+    padding: 0.75rem 1.5rem;  /* 調整導航欄內邊距 */
+  }
+
+  /* Logo 區域 */
+  .logo-section {
+    gap: 0.5rem;  /* Logo 和文字間距 */
+  }
+
+  .logo-text {
+    font-size: 1.25rem;  /* 20px */
+  }
+
+  /* 導航選單 */
+  .nav-menu {
+    gap: 1.5rem;  /* 選單項目間距 */
+  }
+
+  .nav-item {
+    font-size: 0.938rem;  /* 15px */
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* 登入按鈕 */
+  .login-btn {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.938rem;
+  }
+
+  /* 漢堡選單圖示 */
+  .menu-icon {
+    font-size: 1.5rem;
+    padding: 0.375rem;
+  }
+
+  /* 導航欄陰影和背景 */
+  .nav-shadow {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  /* 滾動時的導航欄樣式 */
+  .nav-scrolled {
+    padding: 0.5rem 1.5rem;
+  }
+
+  /* Banner 相關調整 */
+  .banner-bg {
+    min-height: 200px;
+  }
+
+  /* 側邊欄寬度 */
+  .w-64 {
+    width: 16rem;
+  }
+
+  /* 內容區域間距 */
+  .flex-1.p-6 {
+    padding: 1.5rem;
+  }
+
+  /* 表格捲動 */
+  .overflow-x-auto {
+    max-width: 100vw;
+    margin: 0 -1rem;
+    padding: 0 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 導航欄動畫 */
+  .nav-transition {
+    transition: all 0.3s ease;
+  }
+
+  /* 文字大小調整 */
+  h1, .h1 {
+    font-size: 2rem !important;      /* 32px */
+    line-height: 2.5rem !important;  /* 40px */
+  }
+
+  h2, .h2 {
+    font-size: 1.75rem !important;   /* 28px */
+    line-height: 2.25rem !important; /* 36px */
+  }
+
+  h3, .h3 {
+    font-size: 1.5rem !important;    /* 24px */
+    line-height: 2rem !important;    /* 32px */
+  }
+
+  h4, .h4 {
+    font-size: 1.25rem !important;   /* 20px */
+    line-height: 1.75rem !important; /* 28px */
+  }
+
+  h5, .h5 {
+    font-size: 1.125rem !important;  /* 18px */
+    line-height: 1.75rem !important; /* 28px */
+  }
+
+  h6, .h6 {
+    font-size: 1rem !important;      /* 16px */
+    line-height: 1.5rem !important;  /* 24px */
+  }
+
+  p {
+    font-size: 1rem !important;      /* 16px */
+    line-height: 1.625rem !important; /* 26px */
+  }
+
+  /* 段落間距 */
+  p + p {
+    margin-top: 1rem !important;
+  }
+}
+
+/* 手機版 (小於 640px) */
+@media (max-width: 639px) {
+  .banner-bg {
+    min-height: 180px;
+  }
+
+  /* 調整內容區域的間距 */
+  .flex-1.p-6 {
+    padding: 1rem;
+  }
+
+  /* 調整 Banner 內容的間距和字體大小 */
+  .banner-bg .px-8.py-16 {
+    padding: 1.5rem 1rem;
+  }
+
+  .banner-bg h1 {
+    font-size: 1.5rem;
+  }
+
+  .banner-bg p {
+    font-size: 1rem;
+  }
+  .login-btn{
+    display: none;
+   }
+
+  /* 文字大小調整 */
+  h1, .h1 {
+    font-size: 1.5rem !important;      /* 24px */
+    line-height: 2rem !important;      /* 32px */
+  }
+
+  h2, .h2 {
+    font-size: 1.375rem !important;    /* 22px */
+    line-height: 1.875rem !important;  /* 30px */
+  }
+
+  h3, .h3 {
+    font-size: 1.25rem !important;     /* 20px */
+    line-height: 1.75rem !important;   /* 28px */
+  }
+
+  h4, .h4 {
+    font-size: 1.125rem !important;    /* 18px */
+    line-height: 1.625rem !important;  /* 26px */
+  }
+
+  h5, .h5 {
+    font-size: 1rem !important;        /* 16px */
+    line-height: 1.5rem !important;    /* 24px */
+  }
+
+  h6, .h6 {
+    font-size: 0.938rem !important;    /* 15px */
+    line-height: 1.375rem !important;  /* 22px */
+  }
+
+  p, span {
+    font-size: 0.938rem !important;    /* 15px */
+    line-height: 1.5rem !important;    /* 24px */
+  }
+
+  /* 段落間距 */
+  p + p {
+    margin-top: 0.875rem !important;
+  }
+
+  /* Banner 文字大小調整 */
+  .banner-title {
+    font-size: 1.625rem !important;    /* 26px */
+    line-height: 2.125rem !important;  /* 34px */
+  }
+
+  .banner-subtitle {
+    font-size: 1.125rem !important;    /* 18px */
+    line-height: 1.625rem !important;  /* 26px */
+  }
+
+  /* 其他文字元素調整 */
+  .text-base {
+    font-size: 0.938rem !important;    /* 15px */
+    line-height: 1.5rem !important;    /* 24px */
+  }
+
+  .text-sm {
+    font-size: 0.875rem !important;    /* 14px */
+    line-height: 1.375rem !important;  /* 22px */
+  }
+
+  .text-xs {
+    font-size: 0.813rem !important;    /* 13px */
+    line-height: 1.25rem !important;   /* 20px */
+  }
+
+  /* 導航欄文字 */
+  .nav-title {
+    font-size: 1.125rem !important;    /* 18px */
+    line-height: 1.625rem !important;  /* 26px */
+  }
+
+  .user-name {
+    font-size: 0.938rem !important;    /* 15px */
+    line-height: 1.375rem !important;  /* 22px */
+  }
+
+  /* 聊天機器人視窗基本設定 */
+  .chatbot {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  /* 聊天視窗寬度調整 */
+  .chatbot .absolute.bottom-20 {
+    width: calc(100vw - 2rem);
+    right: 0;
+    max-height: 80vh;
+  }
+
+  /* 聊天內容區域調整 */
+  .chatbot .flex-1.p-4 {
+    padding: 0.75rem;
+  }
+
+  /* 訊息氣泡調整 */
+  .chatbot .max-w-[70%] {
+    max-width: 85%;
+  }
+
+  /* 用戶和 AI 頭像大小 */
+  .chatbot .w-8.h-8 {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .chatbot .w-10.h-10 {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  /* 文字大小調整 */
+  .chatbot .text-base {
+    font-size: 0.9375rem !important;
+    line-height: 1.5rem !important;
+  }
+
+  .chatbot .text-sm {
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+  }
+
+  .chatbot .text-xs {
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+  }
+
+  /* 功能按鈕調整 */
+  .chatbot .px-4.py-2 {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  /* 工具調用區塊調整 */
+  .chatbot .mb-4.bg-blue-50 {
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* 輸入框區域調整 */
+  .chatbot .chatbot-input {
+    padding: 0.75rem;
+  }
+
+  .chatbot .chatbot-input input {
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  /* 快速問答區塊調整 */
+  .chatbot .quick-section {
+    padding: 0.75rem;
+  }
+
+  .chatbot .quick-question-btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    width: auto;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  /* 工具參數顯示區域 */
+  .chatbot pre.whitespace-pre-wrap {
+    font-size: 0.75rem;
+    line-height: 1.2rem;
+  }
+
+  /* 深度推理區塊調整 */
+  .chatbot .space-y-4 {
+    margin-top: 0.75rem;
+  }
+
+  .chatbot .p-5 {
+    padding: 0.75rem;
+  }
+
+  /* 摺疊按鈕圖標動畫調整 */
+  .chatbot .fa-chevron-down,
+  .chatbot .fa-chevron-up {
+    transition: transform 0.3s ease;
+  }
+
+  .chatbot .fa-chevron-down {
+    transform: rotate(0deg);
+  }
+
+  .chatbot .fa-chevron-up {
+    transform: rotate(-180deg);
+  }
+
+  /* 快速問答容器樣式 */
+  .chatbot .quick-section .overflow-x-auto {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 隱藏滾動條但保持功能 */
+  .chatbot .quick-section .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* RWD 樣式 */
+@media (max-width: 1023px) {
+  /* 側邊欄樣式保持不變 */
+  .sidebar-collapsed {
+    transform: translateX(-100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    width: 256px;
+  }
+
+  /* 頁籤區域整體容器 */
+  .space-y-6 > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* 頁籤容器樣式 */
+  .flex.space-x-4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 0.5rem;
+  }
+
+  .flex.space-x-4::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 主要頁籤按鈕容器 */
+  .flex.space-x-1 {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* 頁籤按鈕樣式 */
+  .flex.space-x-1 button {
+    height: 40px;
+    white-space: nowrap;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* 頁籤按鈕圖標樣式 */
+  .flex.space-x-1 button i {
+    flex-shrink: 0;
+  }
+
+  /* 更多按鈕樣式 */
+  .relative button {
+    height: 40px;
+    white-space: nowrap;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    z-index: 100000;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .banner-control-btn {
+    width: 25px !important;
+    height: 25px !important;
+    aspect-ratio: 1/1 !important;
+  }
+
+  /* 搜尋和視圖切換容器 */
+  .flex.justify-between.items-center {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  /* 搜尋框容器 */
+  .flex.items-center.space-x-4 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+  }
+
+  /* 搜尋框樣式 */
+  .relative .w-64 {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* 視圖切換按鈕組 */
+  .flex.border.rounded-lg {
+    display: flex;
+    flex-shrink: 0;
+    min-width: 160px;
+    margin-left: 1rem;
+  }
+
+  .flex.border.rounded-lg button {
+    flex: 1;
+    height: 40px;
+    padding: 0 1rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  /* 視圖切換按鈕圖標 */
+  .flex.border.rounded-lg button i {
+    flex-shrink: 0;
+    margin-right: 0.25rem;
+  }
+
+  /* 全螢幕模式下的響應式調整 */
+  .chatbot .isFullscreen {
+    padding: 1rem;
+  }
+
+  /* 全螢幕模式下的標題欄 */
+  .chatbot .isFullscreen .flex.items-center.justify-between {
+    padding: 0.75rem 1rem;
+  }
+
+  /* 全螢幕模式下的內容區域 */
+  .chatbot .isFullscreen .flex-1.overflow-y-auto {
+    padding: 1rem;
+  }
+
+  /* 全螢幕模式下的底部輸入區域 */
+  .chatbot .isFullscreen .border-t {
+    padding: 1rem;
+  }
+
+  /* 全螢幕模式下的功能按鈕 */
+  .chatbot .isFullscreen .space-x-2 > button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  /* 全螢幕模式下的輸入框 */
+  .chatbot .isFullscreen .fullscreen-input {
+    padding: 0.625rem 1rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* 手機版特定樣式 */
+@media (max-width: 639px) {
+  /* 搜尋和視圖切換區域在手機版的排列 */
+  .flex.justify-between.items-center {
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  /* 搜尋框在手機版的寬度 */
+  .relative .w-64 {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* 視圖切換按鈕組在手機版的樣式 */
+  .flex.border.rounded-lg {
+    margin-left: 0;
+  }
+
+  .flex.border.rounded-lg button {
+    padding: 0.5rem 1rem;
+  }
+    
+    .banner-control-btn {
+      width: 25px !important;
+      height: 25px !important;
+      aspect-ratio: 1/1 !important;
+    }
+  
+
+      /* 文字大小調整 */
+  h1, .h1 {
+    font-size: 1.5rem !important;      /* 24px */
+    line-height: 2rem !important;      /* 32px */
+  }
+
+  h2, .h2 {
+    font-size: 1.375rem !important;    /* 22px */
+    line-height: 1.875rem !important;  /* 30px */
+  }
+
+  h3, .h3 {
+    font-size: 1.125rem !important;     /* 20px */
+    line-height: 1.75rem !important;   /* 28px */
+  }
+
+  h4, .h4 {
+    font-size: 1.125rem !important;    /* 18px */
+    line-height: 1.625rem !important;  /* 26px */
+  }
+
+  h5, .h5 {
+    font-size: 1rem !important;        /* 16px */
+    line-height: 1.5rem !important;    /* 24px */
+  }
+
+  h6, .h6 {
+    font-size: 0.938rem !important;    /* 15px */
+    line-height: 1.375rem !important;  /* 22px */
+  }
+
+  /* 一般文字 */
+  p, span {
+    font-size: 0.938rem !important;    /* 15px */
+    line-height: 1.5rem !important;    /* 24px */
+  }
+
+  /* 按鈕文字 */
+  button, .button {
+    font-size: 0.938rem !important;    /* 15px */
+  }
+
+  /* 功能性文字 */
+  .text-base {
+    font-size: 0.938rem !important;    /* 15px */
+    line-height: 1.5rem !important;    /* 24px */
+  }
+
+  .text-sm {
+    font-size: 0.875rem !important;    /* 14px */
+    line-height: 1.375rem !important;  /* 22px */
+  }
+
+  .text-xs {
+    font-size: 0.813rem !important;    /* 13px */
+    line-height: 1.25rem !important;   /* 20px */
+  }
+
+  /* 導航欄文字 */
+  .nav-title {
+    font-size: 1.125rem !important;    /* 18px */
+    line-height: 1.625rem !important;  /* 26px */
+  }
+
+  .user-name {
+    font-size: 0.938rem !important;    /* 15px */
+    line-height: 1.375rem !important;  /* 22px */
+  }
+}
+
+/* 平板版特定樣式 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* 搜尋和視圖切換在平板版保持水平排列 */
+  .flex.justify-between.items-center {
+    flex-direction: row;
+  }
+
+  /* 搜尋框在平板版的寬度 */
+  .relative .w-64 {
+    width: 240px;
+  }
+
+  /* 視圖切換按鈕組在平板版的樣式 */
+  .flex.border.rounded-lg {
+    min-width: 180px;
+  }
+  /* 更多按鈕樣式 */
+  .banner-control-btn {
+    height: 20px;
+  }
+
+  /* 聊天視窗寬度調整 */
+  .chatbot .absolute.bottom-20 {
+    width: 420px;
+  }
+
+  /* 內容區域間距 */
+  .chatbot .flex-1.p-4 {
+    padding: 1rem;
+  }
+
+  /* 訊息氣泡調整 */
+  .chatbot .max-w-[70%] {
+    max-width: 75%;
+  }
+
+  /* 文字大小調整 */
+  .chatbot .text-base {
+    font-size: 1rem !important;
+    line-height: 1.625rem !important;
+  }
+
+  .chatbot .text-sm {
+    font-size: 0.9375rem !important;
+    line-height: 1.375rem !important;
+  }
+
+  /* 功能按鈕調整 */
+  .chatbot .px-4.py-2 {
+    padding: 0.625rem 1rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    width: auto;
+  }
+
+  /* 工具調用區塊調整 */
+  .chatbot .mb-4.bg-blue-50 {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* 輸入框區域調整 */
+  .chatbot .chatbot-input {
+    padding: 1rem;
+  }
+
+  .chatbot .chatbot-input input {
+    padding: 0.625rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  /* 快速問答區塊調整 */
+  .chatbot .quick-section {
+    padding: 1rem;
+  }
+
+  .chatbot .quick-question-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+    width: auto;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  /* 快速問答容器樣式 */
+  .chatbot .quick-section .overflow-x-auto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* 平板版文字大小 (640px - 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* 標題大小 */
+  h1, .h1 {
+    font-size: 2rem !important;        /* 32px */
+    line-height: 2.5rem !important;    /* 40px */
+  }
+
+  h2, .h2 {
+    font-size: 1.75rem !important;     /* 28px */
+    line-height: 2.25rem !important;   /* 36px */
+  }
+
+  h3, .h3 {
+    font-size: 1.5rem !important;      /* 24px */
+    line-height: 2rem !important;      /* 32px */
+  }
+
+  h4, .h4 {
+    font-size: 1.25rem !important;     /* 20px */
+    line-height: 1.75rem !important;   /* 28px */
+  }
+
+  h5, .h5 {
+    font-size: 1.125rem !important;    /* 18px */
+    line-height: 1.625rem !important;  /* 26px */
+  }
+
+  h6, .h6 {
+    font-size: 1rem !important;        /* 16px */
+    line-height: 1.5rem !important;    /* 24px */
+  }
+
+  /* 一般文字 */
+  p, span {
+    font-size: 1rem !important;        /* 16px */
+    line-height: 1.625rem !important;  /* 26px */
+  }
+
+  /* 按鈕文字 */
+  button, .button {
+    font-size: 1rem !important;        /* 16px */
+    padding: 0.625rem 1.25rem !important;
+  }
+
+  /* Banner 相關文字 */
+  .banner-title {
+    font-size: 2rem !important;        /* 32px */
+    line-height: 2.5rem !important;    /* 40px */
+  }
+
+  .banner-subtitle {
+    font-size: 1.25rem !important;     /* 20px */
+    line-height: 1.75rem !important;   /* 28px */
+  }
+
+  /* 功能性文字 */
+  .text-base {
+    font-size: 1rem !important;        /* 16px */
+    line-height: 1.5rem !important;    /* 24px */
+  }
+
+  .text-sm {
+    font-size: 0.938rem !important;    /* 15px */
+    line-height: 1.375rem !important;  /* 22px */
+  }
+
+  .text-xs {
+    font-size: 0.875rem !important;    /* 14px */
+    line-height: 1.25rem !important;   /* 20px */
+  }
+
+  /* 導航欄文字 */
+  .nav-title {
+    font-size: 1.25rem !important;     /* 20px */
+    line-height: 1.75rem !important;   /* 28px */
+  }
+
+  .user-name {
+    font-size: 1rem !important;        /* 16px */
+    line-height: 1.5rem !important;    /* 24px */
+  }
+}
+
+/* 特小屏幕設備的特殊處理 (小於 360px) */
+@media (max-width: 360px) {
+  h1, .h1 {
+    font-size: 1.25rem !important;   /* 20px */
+    line-height: 1.75rem !important; /* 28px */
+  }
+
+  p, span {
+    font-size: 0.813rem !important;  /* 13px */
+    line-height: 1.25rem !important; /* 20px */
+  }
+
+  button, .button {
+    font-size: 0.813rem !important;  /* 13px */
+    padding: 0.375rem 0.625rem !important;
+  }
+
+  .nav-title {
+    font-size: 0.875rem !important;  /* 14px */
+  }
+
+  .user-name {
+    font-size: 0.813rem !important;  /* 13px */
+  }
+}
+
+/* 共用樣式 */
+.chatbot .quick-section {
+  position: relative;
+}
+
+.chatbot .quick-section .flex {
+  gap: 0.5rem;
+}
+
+/* 快速問答按鈕基礎樣式 */
+.chatbot .quick-question-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  min-width: min-content;
+}
+
+/* 摺疊圖標基礎樣式 */
+.chatbot .fa-chevron-down,
+.chatbot .fa-chevron-up {
+  font-size: 0.875rem;
+  width: 1rem;
+  height: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 快速問答區塊基礎樣式 */
+.chatbot .quick-section {
+  position: relative;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+/* 快速問答標題列樣式 */
+.chatbot .quick-section .flex.items-center.justify-between {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+.chatbot .quick-section .text-sm.font-medium {
+  color: #4B5563;
+  font-weight: 500;
+}
+
+/* 快速問答內容區域 - 改用 flex 布局 */
+.chatbot .quick-section .overflow-x-auto {
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+/* 快速問答按鈕樣式 */
+.chatbot .quick-question-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.625rem 1rem;
+  background: white;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  width: auto;
+  min-width: min-content;
+  max-width: 100%;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.chatbot .quick-question-btn:hover {
+  background: #F3F4F6;
+  border-color: #D1D5DB;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.chatbot .quick-question-btn i {
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+  font-size: 0.875rem;
+  color: #6366F1;
+}
+
+/* 手機版特別處理 */
+@media (max-width: 639px) {
+  .chatbot .quick-section .overflow-x-auto {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0.75rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chatbot .quick-question-btn {
+    scroll-snap-align: start;
+    margin-right: 0.5rem;
+  }
+
+  /* 隱藏滾動條但保持功能 */
+  .chatbot .quick-section .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chatbot .quick-section .overflow-x-auto {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* 平板版樣式優化 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .chatbot .quick-section .overflow-x-auto {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .chatbot .quick-question-btn {
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* 摺疊動畫優化 */
+.chatbot .quick-section .overflow-x-auto {
+  transition: all 0.3s ease-in-out;
+  max-height: 200px;
+}
+
+.chatbot .quick-section .overflow-x-auto.h-0 {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+}
+
+/* 摺疊按鈕樣式優化 */
+.chatbot .quick-section .text-gray-500 {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.chatbot .quick-section .text-gray-500:hover {
+  background: rgba(0, 0, 0, 0.05);
+}

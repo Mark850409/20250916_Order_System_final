@@ -1,0 +1,83 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: dockerfiles/frontend/Dockerfile_vue
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - NODE_ENV=${NODE_ENV}
+      - VITE_BACKEND_URL=${VITE_BACKEND_URL}
+      - VITE_API_URL=${VITE_API_URL}
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - ./.env:/app/.env
+    networks:
+      - api_bridge
+    command: npm run dev
+
+  backend:
+    build:
+      context: .
+      dockerfile: dockerfiles/backend/Dockerfile_python
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - GIT_PYTHON_GIT_EXECUTABLE=/usr/bin/git
+      - GIT_REPO_PATH=/git-repo
+      - FIREBASE_CONFIG=${FIREBASE_CONFIG}
+      - FLASK_ENV=${FLASK_ENV}
+      - FLASK_DEBUG=1
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - api_bridge
+    volumes:
+      - ./backend:/usr/src/app
+      - ./firebase-config:/usr/src/app/firebase-config
+    command: python app.py
+    restart: unless-stopped
+
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_HOST: '%'
+      TZ: ${TZ}
+    ports:
+      - "3307:3306"
+    volumes:
+      - './data/mysql:/var/lib/mysql'
+      - './scripts/init.sql:/docker-entrypoint-initdb.d/init.sql'
+    restart: always
+    networks:
+      - api_bridge
+    command: >
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --skip-character-set-client-handshake
+      --bind-address=0.0.0.0
+      --default-time-zone='+08:00'
+      --init-file=/docker-entrypoint-initdb.d/init.sql
+      --explicit_defaults_for_timestamp=1
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+networks:
+  api_bridge:
+    driver: bridge
